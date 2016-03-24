@@ -75,8 +75,18 @@ Arnaud Joly has implemented precision at k score for multilabel classification. 
 ## Implement haversine metric in pairwise 
 **Issues and PRs**: [#4458](https://github.com/scikit-learn/scikit-learn/pull/4458) [#4453](https://github.com/scikit-learn/scikit-learn/issues/4453)
 
-There seems to be a stalled PR to implemetn haversine metric. If there is sufficient interest, will continue this.
+This is an easy addition. There seems to be a stalled PR to implemetn haversine metric. If there is sufficient interest, will continue this.
 
+
+##Matrix factorization with missing values
+**Issues and PRs**: [#4237](https://github.com/scikit-learn/scikit-learn/pull/4237) [#2387](https://github.com/scikit-learn/scikit-learn/pull/2387)
+
+The adds Matrix Factorization support. The problem is to factorize a matrix with missing values into product of 2 matrices of lower rank in order to restore missing values (perform imputation).using ALS Alternating Least squares and ALS1 algorithms
+
+##Metric Learning  NCA
+**Issues and PRs**: [#4789](https://github.com/scikit-learn/scikit-learn/pull/4789)
+
+Neighbourhood Component Analysis
 ## Add KNN strategy for imputation 
 **Issues and PRs**: [#4844](https://github.com/scikit-learn/scikit-learn/4844)
 
