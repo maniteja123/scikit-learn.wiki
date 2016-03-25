@@ -88,7 +88,7 @@ Again Arnaud Joly has implemented multi-output support (#3449) to the bagging me
 The PassiveAggressiveClassifier (and PassivieAggressiveRegressor) does not expose the 'average' option of the BaseSGD class. The 'average' option helps smoothing out the impact of rarely observed variables. looks like it is LGTM, so can help in merging it.
 
 ## Add "grouped" option to Scaler classes 
-**Issues and PRs**: [#4963](https://github.com/scikit-learn/scikit-learn/4963)
+**Issues and PRs**: [#4963](https://github.com/scikit-learn/scikit-learn/pull/4963)
 
 Add a "per_feature" option to the Scaler classes. When False (defaults to the previous behavior of True), this modifies behavior such that scaling is based on a consideration of the entire data array at once, instead of one feature at a time. Also allow "axis=None" in addition to axis=0 or axis=1 in the standalone scaling functions.
 
