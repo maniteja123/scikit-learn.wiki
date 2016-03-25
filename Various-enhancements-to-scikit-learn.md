@@ -40,10 +40,37 @@ The implementation is similar to the approach to take a set of labelled samples 
 The k-Nearest-Neighbors and Radius Neighbors classifiers now make explicit use of the Bayesian prior probabilities of the classes (self.class_prior_). By default, each of these prior probabilities (for a given class) is set to the proportion of sample points which are in the given class; but they can also be set to other values by the class user.
 This PR is quite old and I would like to know if there is still interest in adding this feature.
 
-##Classifier Chain for multi-label problems
-**Issues and PRs**: [#3727](https://github.com/scikit-learn/scikit-learn/pull/3727) [#4759](https://github.com/scikit-earn/scikit-learn/issues/4759)
+##Matrix factorization with missing values
+**Issues and PRs**: [#4237](https://github.com/scikit-learn/scikit-learn/pull/4237) [#2387](https://github.com/scikit-learn/scikit-learn/pull/2387)
 
-Chih-Wei (Bert) Chang has implemented this strategy but seems to have been stalled. Classifier chain train first classifierson X, and append predict(X) to X. And then use this "new X" to train second classifier, and so on. In this way, we can leverage the dependencies among labels.
+The adds Matrix Factorization support. The problem is to factorize a matrix with missing values into product of 2 matrices of lower rank in order to restore missing values (perform imputation) using ALS Alternating Least squares and ALS1 algorithms
+
+##Metric Learning  NCA
+**Issues and PRs**: [#4789](https://github.com/scikit-learn/scikit-learn/pull/4789) [#5276](https://github.com/scikit-learn/scikit-learn/pull/5276)
+
+Neighbourhood Component Analysis is to learn a distance metric by optimizing the leave-one-out performance on the training data.
+
+## Add KNN strategy for imputation 
+**Issues and PRs**: [#4844](https://github.com/scikit-learn/scikit-learn/4844)
+
+According to Tian Wang , this algorithm is to find all rows with full features as complete set, and impute the missing features in a row by taking the mean of those features among its K-nearest neighbors in complete set, based on [Hastie](http://web.stanford.edu/~hastie/Papers/missing.pdf)
+
+It is currently using the sum of squared differences, and the goal is to implement the Hastie's approach. Now it can impute with setting 'strategy' to be KNN, but KNN would not be a 'strategy', but as a neighbor selection which other imputation methods (eg. mean, median,..) would use.
+
+There seems to be a need for rework of API here but does look like a good addition if there can be some consensus reached there.
+
+##  random neural network algorithm 
+**Issues and PRs**: [#4703](https://github.com/scikit-learn/scikit-learn/pull/4703)
+
+Implementation of this [algorithm](http://homepage.tudelft.nl/a9p19/papers/icpr_92_random.pdf)
+
+It fits on the input data by considering the number of features and then randomly generates an n_features x n_activated coefficient matrix where n_activated is the number of the "hidden layer" features defined by the user.
+The coefficient matrix can be used to transform the input data to a different space.
+
+##Classifier Chain for multi-label problems
+**Issues and PRs**: [#3727](https://github.com/scikit-learn/scikit-learn/pull/3727) [#4759](https://github.com/scikit-learn/scikit-learn/issues/4759)
+
+Chih-Wei (Bert) Chang has implemented this strategy but seems to have been stalled. Classifier chain train first classifiers on X, and append predict(X) to X. And then use this "new X" to train second classifier, and so on. In this way, we can leverage the dependencies among labels.
 
 ##Label power set multilabel classification strategy
 **Issues and PRs**: [#2461](https://github.com/scikit-learn/scikit-learn/pull/2461)
@@ -75,26 +102,8 @@ Arnaud Joly has implemented precision at k score for multilabel classification. 
 ## Implement haversine metric in pairwise 
 **Issues and PRs**: [#4458](https://github.com/scikit-learn/scikit-learn/pull/4458) [#4453](https://github.com/scikit-learn/scikit-learn/issues/4453)
 
-This is an easy addition. There seems to be a stalled PR to implemetn haversine metric. If there is sufficient interest, will continue this.
+This is an easy addition. There seems to be a stalled PR to implement haversine metric. If there is sufficient interest, will continue this.
 
-
-##Matrix factorization with missing values
-**Issues and PRs**: [#4237](https://github.com/scikit-learn/scikit-learn/pull/4237) [#2387](https://github.com/scikit-learn/scikit-learn/pull/2387)
-
-The adds Matrix Factorization support. The problem is to factorize a matrix with missing values into product of 2 matrices of lower rank in order to restore missing values (perform imputation).using ALS Alternating Least squares and ALS1 algorithms
-
-##Metric Learning  NCA
-**Issues and PRs**: [#4789](https://github.com/scikit-learn/scikit-learn/pull/4789)
-
-Neighbourhood Component Analysis
-## Add KNN strategy for imputation 
-**Issues and PRs**: [#4844](https://github.com/scikit-learn/scikit-learn/4844)
-
-According to Tian Wang , this algorithm is to find all rows with full features as complete set, and impute the missing features in a row by taking the mean of those features among its K-nearest neighbors in complete set, based on [Hastie](http://web.stanford.edu/~hastie/Papers/missing.pdf)
-
-It is currently using the sum of squared differences, and the goal is to implement the Hastie's approach. Now it can impute with setting 'strategy' to be KNN, but KNN would not be a 'strategy', but as a neighbor selection which other imputation methods (eg. mean, median,..) would use.
-
-There seems to be a need for rework of API here but does look like a good addition if there can be some consensus reached there.
 ## Add resample to preprocessing. 
 **Issues and PRs**: [#1454](https://github.com/scikit-learn/scikit-learn/1454) [#6568](https://github.com/scikit-learn/scikit-learn/issues/6568)
 
@@ -104,14 +113,6 @@ Class rebalancing using under/oversampling. This utility function addresses most
 **Issues and PRs**: [#3681](https://github.com/scikit-learn/scikit-learn/pull/3681)
 
 At present, no metric supports the multioutput-multiclass classification task. This PR enables multiclass multioutput support for accuracy_score and zero_one loss. I have faced this need while working on MultiOutputClassifier at [#6127](https://github.com/scikit-learn/scikit-learn/pull/6127)
-
-##  random neural network algorithm 
-**Issues and PRs**: [#4703](https://github.com/scikit-learn/scikit-learn/pull/4703)
-
-Implementation of this [algorithm](http://homepage.tudelft.nl/a9p19/papers/icpr_92_random.pdf)
-
-It fits on the input data by considering the number of features and then randomly generates an n_features x n_activated coefficient matrix where n_activated is the number of the "hidden layer" features defined by the user.
-The coefficient matrix can be used to transform the input data to a different space.
 
 ##Time line
 
