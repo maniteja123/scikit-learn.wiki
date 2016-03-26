@@ -1,0 +1,111 @@
+#Proposal: Better Missing Value Handling in scikit learn
+* Author: Maniteja Nandana
+* Date Created: 2016-03-21
+
+Feedback on Github or  mailing list welcome!
+
+#Proposed projects
+
+I have looked at various stalled PRs regarding missing value handling that were widely discussed upon and perceived as a useful and viable addition to the library. I would sincerely appreciate if anyone could link to issues and PRs related to the above topics that are of prime utility to the users
+
+
+##Matrix factorization with missing values
+**Issues and PRs**: [#4237](https://github.com/scikit-learn/scikit-learn/pull/4237) [#2387](https://github.com/scikit-learn/scikit-learn/pull/2387)
+
+###Goal
+The PR adds Matrix Factorization support. The problem is to factorize a matrix with missing values into product of 2 matrices of lower rank in order to restore missing values (perform imputation).using ALS Alternating Least squares and ALS1 algorithms
+
+###Implementation
+new transformers sklearn.decomposition.MatrixFactorization and sklearn.preprocessing.FactorizationImputer.
+FactorizationImputer is implemented similar to Imputer in case of row-statistics and the  algorithms used are :
+sgd and sgd_adagrad are variants of stochastic gradient descent, the later one uses AdaGrad learning rate adjustment.  ALS and ALS1 are variants of Alternating Least Squares
+
+## Add KNN strategy for imputation 
+**Issues and PRs**: [#4844](https://github.com/scikit-learn/scikit-learn/4844) [#2989](https://github.com/scikit-learn/scikit-learn/issues/2989) 
+
+###Goal
+According to Tian Wang , this algorithm is to find all rows with full features as complete set, and impute the missing features in a row by taking the mean of those features among its K-nearest neighbors in complete set, based on [Hastie](http://web.stanford.edu/~hastie/Papers/missing.pdf)
+
+###Implementation
+It is currently using the sum of squared differences, and the goal is to implement the Hastie's approach. Now it can impute with setting 'strategy' to be KNN, but KNN would not be a 'strategy', but as a neighbor selection which other imputation methods (eg. mean, median,..) would use.
+There seems to be a need for rework of API here but does look like a good addition if there can be some consensus reached there.
+
+Similar package for R: [Impute](http://www.bioconductor.org/packages/release/bioc/manuals/impute/man/impute.pdf)
+Similar function for Matlab:[Knnimpute](http://www.mathworks.com/help/bioinfo/ref/knnimpute.html)
+
+##OneHotEncoder for imputed features in Imputer 
+**Issues and PRs**: #6556
+
+###Goal
+Output dummy one-hot encoder features for imputer to specify if the feature value is imputed or not .
+
+###Implementation
+
+##Time line
+
+* Community Bonding Period (April 22, 2016 - May 22, 2016)
+  * Continue my current pull requests, help in the contribution process to scikit learn by playing my part in reviewing the pull requests
+  
+* Week 1-3(May 23, 2016 - June 13, 2016)
+  * Matrix Factorisation
+
+* Week 4-6(June 14, 2016 - July 4, 2016)
+  * KNN strategy for imputation
+
+* Week 7-9(July 5, 2016 - July 25, 2016)
+  * One hot indicator encoding for imputed features
+
+* Week 10-12(July 26, 2016 - August 15, 2016)
+  * 
+
+* Week 13(August 16, 2016 - August 23, 2016)
+  * 
+
+#Student Information:
+
+**Name**: Maniteja Nandana
+
+**Email**: maniteja.modesty067@gmail.com
+
+**Telephone**: +91 9912304125
+
+**Time Zone**: GMT/UTC +05:30 IST
+
+**Blog**: http://www.inspiremaniteja.wordpress.com ; https://sites.google.com/site/inspiremaniteja/
+
+**LinkedIn** : https://www.linkedin.com/in/modestymaniteja
+
+**University**: Birla Institute of Technology and Sciences, India
+
+**Degree**: Bachelors of Engineering
+
+**Major**: Computer Science
+
+**Current Year**: Senior (4th year)
+
+Expected Graduation date: 2016
+
+Degree: Bachelor
+
+I am Maniteja, a final year undergraduate studying Computer Science at BITS Pilani, India. I have started Machine Learning from college curriculum and from online courses.
+
+In addition to my research experience, I have also interned at Bhabha Atomic Research Center, India; Amazon, India and currently am a project trainee at Center for Artificial Intelligence, India. I have implemented basic algorithms like decision tree, vector space retrieval model and candidate elimination, which can be found in my github repositories.
+
+I started contributing to open source since last year and to scikit-learn from December, 2015. I have used the library  for some of my college projects.
+
+Scikit-learn has been awesome community to work with and have learnt a lot about machine learning that ever before from contributing to this community. I would be grateful if provided the opportunity to contribute my skills to the project and help in the development of the library. Having worked with the open source, I have familiarity with the contribution guidelines, coding styles and review process. I would strive to deliver to the best of my abilities and will take feedback from the experienced people to ensure the implementations done would be in the best interests of the users.
+
+Experience
+
+1. Summer Internship at Bhabha Atomic Research Centre - 2014 
+Worked on network security model using Django, RESTful API and PostGRESQL 
+2. Summer Internship at Amazon India - 2015 
+Worked on online interviewing system to automate the process of automating the test cases generated for different data structures for competitive programming questions 
+3. Semester internship at Center for Artificial Intelligence and Robotics. 
+Worked on Multi agent robotics using JADE and Semantic service oriented architecture in JENA
+4. Projects in college: 
+  1. Prediction of defect occurrence patterns in open source software using bug prediction models 
+  2. Classification of open source contributors based on the recurring patterns in their commit history
+  3. Development of a pipelined multiprocessor based on the x8086 model in SystemC, a high level description language in Cpp.
+5. I have been contributing to Scipy since 2015 and recently been contributing to scikit learn. 
+6. I have also completed many courses related to ML, AI and NLP on Coursera, Udacity and EdX, including Andrew Ng course on Machine learning, Columbia university course on NLP, Sebastian Thrun course on Introduction to AI robotics  and Univer
