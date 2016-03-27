@@ -16,9 +16,19 @@ I have looked at various stalled PRs regarding missing value handling that were 
 The PR adds Matrix Factorization support. The problem is to factorize a matrix with missing values into product of 2 matrices of lower rank in order to restore missing values (perform imputation).using ALS Alternating Least squares and ALS1 algorithms
 
 ###Implementation
-new transformers sklearn.decomposition.MatrixFactorization and sklearn.preprocessing.FactorizationImputer.
-FactorizationImputer is implemented similar to Imputer in case of row-statistics and the  algorithms used are :
-sgd and sgd_adagrad are variants of stochastic gradient descent, the later one uses AdaGrad learning rate adjustment.  ALS and ALS1 are variants of Alternating Least Squares
+new transformers ``sklearn.decomposition.MatrixFactorization`` and ``sklearn.preprocessing.FactorizationImputer``.
+* *FactorizationImputer* is implemented similar to Imputer in case of row-statistics
+* The  algorithms used are :
+  * ``sgd`` and ``sgd_adagrad`` are variants of stochastic gradient descent, the later one uses AdaGrad learning rate adjustment.
+  * ``ALS`` and ``ALS1`` are variants of Alternating Least Squares
+
+###Discussion
+The following is the abstract of the [paper](http://dl.acm.org/citation.cfm?id=1864726) : 
+
+* Alternating least squares (ALS) is a powerful matrix factorization (MF) algorithm for both explicit and implicit feedback based recommender systems. 
+* Increasing the number of latent factors (denoted by K) boosts the prediction accuracy of MF based recommender systems, including ALS as well
+* The price of the better accuracy is paid by the increased running time: the running time of the original version of ALS is proportional to K^3.
+* The paper presents novel and fast ALS variants both for the implicit and explicit feedback datasets, which offers better trade-off between running time and accuracy. Due to the significantly lower computational complexity of the algorithm - linear in terms of K - the model being generated under the same amount of time is more accurate, since the faster training enables to build model with more latent factors.
 
 ## Add KNN strategy for imputation 
 **Issues and PRs**: [#4844](https://github.com/scikit-learn/scikit-learn/4844) [#2989](https://github.com/scikit-learn/scikit-learn/issues/2989) 
@@ -39,13 +49,13 @@ There seems to be a need for rework of API here but does look like a good additi
 * The option of non-euclidean metrics is provided by other implementations. Weighted means should be possible, etc.
 selecting a feature subspace in which objects are compared, rather than calculating distance over all non-missing features per sample. For example, "For nearest neighbour imputation, a large number of "matching fields" can be specified" in [here](http://www.amstat.org/sections/SRMS/Proceedings/papers/1999_019.pdf). But in short, there may be other strategies to handling missing data in columns other than the one being presently imputed: one might determine an imputation order and make KNN for one feature depend on all previously imputed features. 
 * And yet, if this is just an application of KNNRegressor, we could substitute with any regressor -- will we land up with a generic meta-estimator?
-There are too many parameters to nearest neighbor methods that we're ignoring here. Notably, the cited MatLab function imputes with what our NN module would call weights='distance', but the implementation here assumes uniform weight of neighbors. It also leaves metric configurable. And if we are only considering complete data points as the index, approximate nearest neighbors methods seem appropriate.
-* On that topic, this is certainly not the approach of Hastie et al. The R package documentation describes tersely how it deals with missing values in candidate nearest neighbors:
-we find the k nearest neighbors using a Euclidean metric, confined to the columns for which that gene is NOT missing. Each candidate neighbor might be missing some of the coordinates used to calculate the distance. In this case we average the distance from the non-missing coordinates.
+* There are too many parameters to nearest neighbor methods that we're ignoring here. Notably, the cited MatLab function imputes with what our NN module would call weights='distance', but the implementation here assumes uniform weight of neighbors.
+* It also leaves metric configurable. And if we are only considering complete data points as the index, approximate nearest neighbors methods seem appropriate.
+* We find the k nearest neighbors using a Euclidean metric, confined to the columns for which that gene is NOT missing. Each candidate neighbor might be missing some of the coordinates used to calculate the distance. In this case we average the distance from the non-missing coordinates.
 * Further, one might consider strategy, in terms of mean/median/custom, as orthogonal to knn vs whole dataset. The MatLab package allows median to be used (which may not make a whole lot of sense with euclidean distance, but is easy to justify otherwise). I suspect that if we're not doing the above, we should not be adding strategy="knn" but allowing the user to choose n_neighbors (defaulting to None meaning all) as orthogonal to strategy.
 
 ##OneHotEncoder for imputed features in Imputer 
-**Issues and PRs**: #6556
+**Issues and PRs**: [#6556](https:/github.com/scikit-learn/scikit-learn/issues/6556)
 
 ###Goal
 Output dummy one-hot encoder features for imputer to specify if the feature value is imputed or not .
