@@ -31,7 +31,7 @@ The following is the abstract of the [paper](http://dl.acm.org/citation.cfm?id=1
 * The paper presents novel and fast ALS variants both for the implicit and explicit feedback datasets, which offers better trade-off between running time and accuracy. Due to the significantly lower computational complexity of the algorithm - linear in terms of K - the model being generated under the same amount of time is more accurate, since the faster training enables to build model with more latent factors.
 
 ## Add KNN strategy for imputation 
-**Issues and PRs**: [#4844](https://github.com/scikit-learn/scikit-learn/4844) [#2989](https://github.com/scikit-learn/scikit-learn/issues/2989) 
+**Issues and PRs**: [#4844](https://github.com/scikit-learn/scikit-learn/pull/4844) [#2989](https://github.com/scikit-learn/scikit-learn/issues/2989) 
 
 ###Goal
 According to Tian Wang , this algorithm is to find all rows with full features as complete set, and impute the missing features in a row by taking the mean of those features among its K-nearest neighbors in complete set, based on [Hastie](http://web.stanford.edu/~hastie/Papers/missing.pdf)
@@ -54,14 +54,22 @@ selecting a feature subspace in which objects are compared, rather than calculat
 * We find the k nearest neighbors using a Euclidean metric, confined to the columns for which that gene is NOT missing. Each candidate neighbor might be missing some of the coordinates used to calculate the distance. In this case we average the distance from the non-missing coordinates.
 * Further, one might consider strategy, in terms of mean/median/custom, as orthogonal to knn vs whole dataset. The MatLab package allows median to be used (which may not make a whole lot of sense with euclidean distance, but is easy to justify otherwise). I suspect that if we're not doing the above, we should not be adding strategy="knn" but allowing the user to choose n_neighbors (defaulting to None meaning all) as orthogonal to strategy.
 
+Adding input from Joel Nothman here :
+I think the brief summary is something along the lines of: this ideally requires a little research into how others have done KNN imputation (particularly: how are missing values in other columns dealt with? which options of NN need to be configurable?), and whether therefore this deserves its own estimator, or should rather be integrated into the current Imputer.
+
 ##OneHotEncoder for imputed features in Imputer 
 **Issues and PRs**: [#6556](https:/github.com/scikit-learn/scikit-learn/issues/6556)
 
 ###Goal
 Output dummy one-hot encoder features for imputer to specify if the feature value is imputed or not .
 
-###Implementation
+Added points by Giorgio Patrini
+The motivation is the following: imputation implicitly discards the information that certain examples (rows) had missing values originally. Therefore, before imputation, we add a column for each feature that has at least one missing a value. The additional column is 0 everywhere, except that is it 1 when the corresponding value is missing.
 
+
+###Implementation
+If axis=0 , shape of output is  ``(n_samples x n_features_with_no_all_missing + n_features_with_partial_missing)``
+If axis=1, shape of output is  ``(n_samples x n_features + n_features_with_missing)``
 ##Time line
 
 * Community Bonding Period (April 22, 2016 - May 22, 2016)
