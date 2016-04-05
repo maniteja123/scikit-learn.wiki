@@ -54,6 +54,7 @@ selecting a feature subspace in which objects are compared, rather than calculat
 Adding input from Joel Nothman here :
 I think the brief summary is something along the lines of: this ideally requires a little research into how others have done KNN imputation (particularly: how are missing values in other columns dealt with? which options of NN need to be configurable?), and whether therefore this deserves its own estimator, or should rather be integrated into the current Imputer.
 
+References: [FancyImpute](https://github.com/hammerlab/fancyimpute/) ( Thanks to Alex for the permission to reuse ideas) [MATLAB](http://in.mathworks.com/help/bioinfo/ref/knnimpute.html) [KNN](https://perso.uclouvain.be/michel.verleysen/papers/neurocomputing09pgl.pdf)
 ##OneHotEncoder for imputed features in Imputer 
 **Issues and PRs**: [#6556](https:/github.com/scikit-learn/scikit-learn/issues/6556) [#6607](https://github.com/scikit-learn/scikit-learn/pull/6607)
 
@@ -101,7 +102,7 @@ At present, no metric supports the multioutput-multiclass classification task. T
 
 ###Merged
 
-[#6127](https://github.com/scikit-learn/scikit-learn/pull/6127)[MRG+2]MultiOutputClassifier Thanks to HugoBowne and others for letting me work on this and also to all the reviewers for their patience
+[#6127](https://github.com/scikit-learn/scikit-learn/pull/6127)[MRG+2]MultiOutputClassifier (Thanks to HugoBowne and others for letting me work on this and also to all the reviewers for their patience)
 
 [#6611](https://github.com/scikit-learn/scikit-learn/pull/6611) [MRG] DOC: Correct some errors in chebyshev distance
 
