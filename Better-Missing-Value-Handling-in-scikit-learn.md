@@ -58,7 +58,7 @@ Adding input from Joel Nothman here :
 I think the brief summary is something along the lines of: this ideally requires a little research into how others have done KNN imputation (particularly: how are missing values in other columns dealt with? which options of NN need to be configurable?), and whether therefore this deserves its own estimator, or should rather be integrated into the current Imputer.
 
 ##OneHotEncoder for imputed features in Imputer 
-**Issues and PRs**: [#6556](https:/github.com/scikit-learn/scikit-learn/issues/6556)
+**Issues and PRs**: [#6556](https:/github.com/scikit-learn/scikit-learn/issues/6556) [#6607](https://github.com/scikit-learn/scikit-learn/pull/6607)
 
 ###Goal
 Output dummy one-hot encoder features for imputer to specify if the feature value is imputed or not .
@@ -70,25 +70,72 @@ The motivation is the following: imputation implicitly discards the information 
 ###Implementation
 If axis=0 , shape of output is  ``(n_samples x n_features_with_no_all_missing + n_features_with_partial_missing)``
 If axis=1, shape of output is  ``(n_samples x n_features + n_features_with_missing)``
+
+##Added metrics support for multiclass-multioutput classification MOD
+**Issues and PRs**: [#3681](https:/github.com/scikit-learn/scikit-learn/pull/3681)
+At present, no metric supports the multioutput-multiclass classification task. This PR enables multiclass multioutput support for accuracy_score and zero_one loss. This can be completed and also the possibility of adding it to the other classification metrics can be tried. I have done some initial changes at [here](https://github.com/maniteja123/scikit-learn/tree/multioutput-metrics) I have faced this need while working on MultiOutputClassifier at [#6127](https://github.com/scikit-learn/scikit-learn/pull/6127)
+
 ##Time line
 
 * Community Bonding Period (April 22, 2016 - May 22, 2016)
   * Continue my current pull requests, help in the contribution process to scikit learn by playing my part in reviewing the pull requests
-  
+  * Binary indicator for imputed features in Imputer 
+
 * Week 1-3(May 23, 2016 - June 13, 2016)
-  * Matrix Factorisation
+  * Work on the stalled Matrix Factorisation code in  #4237 #2387
+  * Write tests for the presently implemented ALS and ALS1 algorithms
+  * Narrative documentation and examples for the Matrix factorisation
 
 * Week 4-6(June 14, 2016 - July 4, 2016)
   * KNN strategy for imputation
+  * Decide on the API design regarding the new imputer methods
+  * The tests for KNN Imputer and possibly extend for different weights for neighbours and multiple metrics like mean, median for various types of distances
 
 * Week 7-9(July 5, 2016 - July 25, 2016)
-  * One hot indicator encoding for imputed features
+  * Compare the imputation methods and matrix factorisation methods for handling missing values. Something on the lines of this example
 
 * Week 10-12(July 26, 2016 - August 15, 2016)
-  * 
+  * Work on multi class - multi output support for some metrics in classification and regression
 
 * Week 13(August 16, 2016 - August 23, 2016)
-  * 
+  * Finish up tests and documentation for the work done and get it ready for final review and merging later.
+
+##Contributions
+
+###Merged
+
+[#6127](https://github.com/scikit-learn/scikit-learn/pull/6127)[MRG+2]MultiOutputClassifier Thanks to HugoBowne and others for letting me work on this and also to all the reviewers for their patience
+
+[#6611](https://github.com/scikit-learn/scikit-learn/pull/6611) [MRG] DOC: Correct some errors in chebyshev distance
+
+[#6481](https://github.com/scikit-learn/scikit-learn/pull/6481) DOC: Clarify the scoring argument in Logistic Regression
+
+[#6232](https://github.com/scikit-learn/scikit-learn/pull/6232) MAINT: Print info message for fetch_20newsgroups
+
+[#6104](https://github.com/scikit-learn/scikit-learn/pull/6104) [MRG+1] Enable pandas input to log_loss
+
+###Open
+
+[#6607](https://github.com/scikit-learn/scikit-learn/pull/6607) [WIP] Add add_missing_indicator option to show missing values in the output 
+
+[#6445](https://github.com/scikit-learn/scikit-learn/pull/6445) [MRG] Add get_feature_names to PCA 
+
+
+[#6217](https://github.com/scikit-learn/scikit-learn/pull/6217) [MRG] ENH: Add sample_weight to median_absolute_error 
+
+
+[#6141](https://github.com/scikit-learn/scikit-learn/pull/6141) MAINT: Return self for fit in Spectral Biclustering and CoClustering 
+
+[#6516](https://github.com/scikit-learn/scikit-learn/pull/6516) DOC: Link functions to equivalent classes 
+[#5984](https://github.com/scikit-learn/scikit-learn/pull/5984) DOC: Link to LDA in example 
+
+###Closed
+[#6337](https://github.com/scikit-learn/scikit-learn/pull/6337) MAINT: Fix errors in tests for Unvariate Selection
+
+[#6216](https://github.com/scikit-learn/scikit-learn/pull/6216) ENH: Add feature_names_ property to PolynomialFeatures
+
+[#6199](https://github.com/scikit-learn/scikit-learn/pull/6199) [MRG+1] DOC: Add Raises Section #6199 
+
 
 #Student Information:
 
@@ -112,9 +159,9 @@ If axis=1, shape of output is  ``(n_samples x n_features + n_features_with_missi
 
 **Current Year**: Senior (4th year)
 
-Expected Graduation date: 2016
+**Expected Graduation date**: 2016
 
-Degree: Bachelor
+**Degree**: Bachelors of Engineering
 
 I am Maniteja, a final year undergraduate studying Computer Science at BITS Pilani, India. I have started Machine Learning from college curriculum and from online courses.
 
