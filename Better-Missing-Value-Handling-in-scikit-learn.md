@@ -98,6 +98,11 @@ At present, no metric supports the multioutput-multiclass classification task. T
 * Week 13(August 16, 2016 - August 23, 2016)
   * Finish up tests and documentation for the work done and get it ready for final review and merging later.
 
+The above timeline is tentative and tried not to overreach the scope of the contributions. Depending on the progress of the PRs, the pace can be accordingly adjusted. I shall devote at least the minimum of 40 hours per week.
+
+##Commitments
+During the period till August, I have no other commitments. The schedule of my job is set to begin from around mid August.
+
 ##Contributions
 
 ###Merged
